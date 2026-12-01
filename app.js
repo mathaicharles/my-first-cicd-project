@@ -1,5 +1,5 @@
 function greetUser(name) {
-    return `Welcome to the automation team, ${name}!`;
+    return `Hello from Jenkins CI, ${name}!`;
 }
 
 module.exports = greetUser;
