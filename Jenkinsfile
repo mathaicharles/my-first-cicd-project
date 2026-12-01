@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -15,30 +16,31 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                echo 'Installing npm dependencies...'
+                echo 'Installing dependencies...'
                 bat 'npm ci'
             }
         }
 
         stage('Run Automated Tests') {
             steps {
-                echo 'Running Jest automation tests...'
+                echo 'Running Jest tests...'
                 bat 'npm test'
             }
         }
     }
 
     post {
+        always {
+            echo 'Publishing Jest test results...'
+            junit 'reports/junit.xml'
+        }
+
         success {
-            echo 'SUCCESS: All automation tests passed!'
+            echo 'All automation tests passed!'
         }
 
         failure {
-            echo 'FAILURE: Please check the pipeline logs.'
-        }
-
-        always {
-            echo 'Pipeline execution completed.'
+            echo 'Pipeline failed. Check the test results.'
         }
     }
 }
