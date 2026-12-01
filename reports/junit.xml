@@ -1,13 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuites name="jest tests" tests="4" failures="0" errors="0" time="0.375">
-  <testsuite name="Application Configuration Tests" errors="0" failures="0" skipped="0" timestamp="2026-12-01T01:41:41" time="0.145" tests="2">
-    <testcase classname="Application Configuration Tests Should load the environment" name="Application Configuration Tests Should load the environment" time="0.002">
+<testsuites name="jest tests" tests="5" failures="0" errors="0" time="0.843">
+  <testsuite name="Application Configuration Tests" errors="0" failures="0" skipped="0" timestamp="2026-12-01T01:51:55" time="0.477" tests="3">
+    <testcase classname="Application Configuration Tests Should load the environment" name="Application Configuration Tests Should load the environment" time="0.003">
     </testcase>
     <testcase classname="Application Configuration Tests Should load the application URL" name="Application Configuration Tests Should load the application URL" time="0">
     </testcase>
+    <testcase classname="Application Configuration Tests Should use the configured environment" name="Application Configuration Tests Should use the configured environment" time="0">
+    </testcase>
   </testsuite>
-  <testsuite name="Greeting Function Tests" errors="0" failures="0" skipped="0" timestamp="2026-12-01T01:41:41" time="0.033" tests="2">
-    <testcase classname="Greeting Function Tests Should return a welcome message" name="Greeting Function Tests Should return a welcome message" time="0">
+  <testsuite name="Greeting Function Tests" errors="0" failures="0" skipped="0" timestamp="2026-12-01T01:51:55" time="0.04" tests="2">
+    <testcase classname="Greeting Function Tests Should return a welcome message" name="Greeting Function Tests Should return a welcome message" time="0.001">
     </testcase>
     <testcase classname="Greeting Function Tests Should work with another name" name="Greeting Function Tests Should work with another name" time="0.001">
     </testcase>
