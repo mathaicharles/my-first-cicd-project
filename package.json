@@ -1,0 +1,11 @@
+{
+  "name": "my-first-cicd-project",
+  "version": "1.0.0",
+  "description": "Learning CI/CD with Jenkins",
+  "scripts": {
+    "test": "jest --runInBand"
+  },
+  "devDependencies": {
+    "jest": "^30.0.0"
+  }
+}
