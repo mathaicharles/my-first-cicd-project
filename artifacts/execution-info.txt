@@ -1,0 +1,5 @@
+Project: My First CI/CD Project
+Framework: Jest
+Automation Language: JavaScript
+CI Tool: Jenkins
+Test Framework Version: Jest 30

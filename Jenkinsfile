@@ -33,6 +33,10 @@ pipeline {
         always {
             echo 'Publishing Jest test results...'
             junit 'reports/junit.xml'
+
+            echo 'Archiving build artifacts...'
+            archiveArtifacts artifacts: 'artifacts/**, reports/**',
+                             allowEmptyArchive: true
         }
 
         success {
