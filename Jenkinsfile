@@ -2,6 +2,11 @@
 pipeline {
     agent any
 
+    environment {
+        APP_ENV = 'QA'
+        APP_URL = 'https://qa.example.com'
+    }
+
     options {
         skipDefaultCheckout(true)
     }
@@ -16,14 +21,21 @@ pipeline {
 
         stage('Install Dependencies') {
             steps {
-                echo 'Installing dependencies...'
+                echo 'Installing npm dependencies...'
                 bat 'npm ci'
+            }
+        }
+
+        stage('Verify Environment') {
+            steps {
+                echo 'Checking environment configuration...'
+                bat 'node -e "console.log(\'Environment:\', process.env.APP_ENV); console.log(\'Application URL:\', process.env.APP_URL)"'
             }
         }
 
         stage('Run Automated Tests') {
             steps {
-                echo 'Running Jest tests...'
+                echo 'Running Jest automation tests...'
                 bat 'npm test'
             }
         }
@@ -31,10 +43,8 @@ pipeline {
 
     post {
         always {
-            echo 'Publishing Jest test results...'
             junit 'reports/junit.xml'
 
-            echo 'Archiving build artifacts...'
             archiveArtifacts artifacts: 'artifacts/**, reports/**',
                              allowEmptyArchive: true
         }
@@ -44,7 +54,7 @@ pipeline {
         }
 
         failure {
-            echo 'Pipeline failed. Check the test results.'
+            echo 'Pipeline failed. Check the logs.'
         }
     }
 }
