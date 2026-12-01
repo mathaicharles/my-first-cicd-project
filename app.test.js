@@ -3,7 +3,7 @@ const greetUser = require('./app');
 describe('Greeting Function Tests', () => {
     test('Should return a welcome message', () => {
         const result = greetUser('SDET');
-        expect(result).toBe('Hello from Jenkins CI, Developer!');
+        expect(result).toBe('Hello from Jenkins CI, SDET!');
     });
 
     test('Should work with another name', () => {
