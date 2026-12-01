@@ -13,8 +13,5 @@ describe('Application Configuration Tests', () => {
     expect(appConfig.environment).toBe(
         process.env.APP_ENV || 'LOCAL'
     );
-    });
-    test('Deliberately failing test - CI/CD practice', () => {
-        expect(1).toBe(2);
 });
 });
